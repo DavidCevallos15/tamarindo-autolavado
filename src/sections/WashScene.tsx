@@ -31,24 +31,24 @@ function WashScroll() {
     const el = track.current
     if (!el) return
     const top = el.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top: top + STAGE_STOPS[index] * (el.offsetHeight - window.innerHeight) })
+    window.scrollTo({ top: top + STAGE_STOPS[index] * (el.offsetHeight - (el.firstElementChild as HTMLElement).offsetHeight) })
   }
 
   return (
-    <section ref={track} id="lavado" aria-label="Así lavamos" style={{ height: `${(TOTAL_LEN * 0.85 + 1) * 100}svh` }}>
-      <div className="sticky top-0 flex h-svh flex-col overflow-clip portrait:pt-16 max-[820px]:pt-16">
+    <section ref={track} id="lavado" aria-label="Así lavamos" style={{ height: `calc(var(--h) * ${TOTAL_LEN * 0.85 + 1})` }}>
+      <div className="sticky top-0 flex h-(--h) flex-col overflow-clip portrait:pt-16 max-[820px]:pt-16">
         <WashCanvas
           key={stacked ? 'm' : 'd'}
           track={track}
           size={stacked ? 'm' : 'd'}
           onPose={onPose}
-          className={stacked ? 'aspect-[13/10] max-h-[52svh] w-full shrink-0 [@media(max-height:640px)]:max-h-[34svh]' : 'absolute inset-0 size-full'}
+          className={stacked ? 'aspect-[13/10] max-h-[calc(var(--h)*.42)] w-full shrink-0 [[data-bajo]_&]:max-h-[calc(var(--h)*.34)]' : 'absolute inset-0 size-full'}
         />
         {!stacked && (
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_60%_85%_at_0%_10%,rgb(8_23_15/.92),rgb(8_23_15/.55)_50%,transparent_78%),linear-gradient(to_top,rgb(8_23_15/.85),transparent_28%)]" />
         )}
 
-        <div className={stacked ? 'relative mx-gutter mt-6 flex-1 [@media(max-height:640px)]:mt-4' : 'absolute left-gutter top-[15svh] h-[45svh] w-[min(31vw,28rem)]'}>
+        <div className={stacked ? 'relative mx-gutter mt-6 flex-1 [[data-bajo]_&]:mt-4' : 'absolute left-gutter top-[calc(var(--h)*.15)] h-[calc(var(--h)*.45)] w-[min(31vw,28rem)]'}>
           {STAGES.map((s, i) => {
             const Heading = i === 0 ? 'h1' : 'h2'
             const active = i === stage
@@ -63,14 +63,14 @@ function WashScroll() {
                 }}
               >
                 <Heading className="text-[clamp(2rem,4.1vw,4rem)]">{s.title}</Heading>
-                <p className="mt-4 max-w-[38ch] text-[1.0625rem] leading-relaxed text-foam/85 [@media(max-height:640px)]:mt-3 [@media(max-height:640px)]:text-base [@media(max-height:640px)]:leading-snug">{s.text}</p>
+                <p className="mt-4 max-w-[38ch] text-[1.0625rem] leading-relaxed text-foam/85 [[data-bajo]_&]:mt-3 [[data-bajo]_&]:text-base [[data-bajo]_&]:leading-snug">{s.text}</p>
                 {i === 0 && (
-                  <p className="mt-6 flex items-center gap-2 font-medium text-amber [@media(max-height:640px)]:mt-3">
+                  <p className="mt-6 flex items-center gap-2 font-medium text-amber [[data-bajo]_&]:mt-3">
                     <ArrowDown className="size-5" aria-hidden /> Baja para lavarla
                   </p>
                 )}
                 {i === STAGES.length - 1 && (
-                  <a href="#reserva" className="btn-amber mt-6 [@media(max-height:640px)]:mt-3">Armar mi lavado</a>
+                  <a href="#reserva" className="btn-amber mt-6 [[data-bajo]_&]:mt-3">Armar mi lavado</a>
                 )}
               </div>
             )

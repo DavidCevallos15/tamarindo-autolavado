@@ -73,7 +73,7 @@ export function WashCanvas({ track, size, className, onPose }: Props) {
 
     const target = () => {
       const r = section.getBoundingClientRect()
-      return Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)))
+      return Math.min(1, Math.max(0, -r.top / (r.height - (section.firstElementChild as HTMLElement).offsetHeight)))
     }
 
     const draw = (pose: Pose) => {
